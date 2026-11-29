@@ -1,5 +1,8 @@
 import type { RequestHandler } from "express";
-import helmet from "helmet";
+import { createRequire } from "node:module";
+import type { HelmetOptions } from "helmet";
+
+const helmet = createRequire(import.meta.url)("helmet") as (options: HelmetOptions) => RequestHandler;
 
 /** Restrict powerful browser features for documents that hit the API origin (minimal surface). */
 const PERMISSIONS_POLICY =

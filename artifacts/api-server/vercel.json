@@ -2,5 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "express",
   "buildCommand": "pnpm run build",
-  "outputDirectory": "."
+  "outputDirectory": "vercel-dist"
 }

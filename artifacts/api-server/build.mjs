@@ -113,6 +113,16 @@ async function buildAll() {
   const distDir = path.resolve(artifactDir, "dist");
   await rm(distDir, { recursive: true, force: true });
 
+  // Vercel consumes the bundled JavaScript entry point, avoiding a second
+  // TypeScript emit of the entire monorepo during function packaging.
+  const vercelDistDir = path.resolve(artifactDir, "vercel-dist");
+  await rm(vercelDistDir, { recursive: true, force: true });
+  await esbuild({
+    ...sharedBuildOptions,
+    entryPoints: [path.resolve(artifactDir, "server.ts")],
+    outdir: vercelDistDir,
+  });
+
   await esbuild({
     ...sharedBuildOptions,
     entryPoints: [path.resolve(artifactDir, "src/index.ts")],

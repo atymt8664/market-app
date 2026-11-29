@@ -1,6 +1,7 @@
 import { pool } from "@workspace/db";
 import { OBSERVABILITY } from "./config";
 import { recordDbQuery } from "./metrics";
+import { logger } from "../logger";
 
 export type ReadinessCheck = {
   status: "ok" | "degraded" | "fail";
@@ -31,6 +32,12 @@ export async function checkDatabaseReadiness(): Promise<ReadinessCheck> {
     const latencyMs = performance.now() - started;
     recordDbQuery(latencyMs, "readyz");
     const isTimeout = err instanceof Error && err.message === "readyz_db_timeout";
+    // Only log a short error code: connection errors can contain credentials.
+    const rawCode = (err as { code?: unknown } | null)?.code;
+    const code = typeof rawCode === "string" && /^[A-Z0-9_]{1,48}$/.test(rawCode)
+      ? rawCode
+      : "UNKNOWN";
+    logger.warn({ code }, "Database readiness check failed");
     return {
       status: "fail",
       checks: { database: isTimeout ? "timeout" : "fail" },

@@ -119,6 +119,7 @@ async function buildAll() {
   await rm(vercelDistDir, { recursive: true, force: true });
   await esbuild({
     ...sharedBuildOptions,
+    external: [...sharedBuildOptions.external, "express"],
     entryPoints: [path.resolve(artifactDir, "server.ts")],
     outdir: vercelDistDir,
   });

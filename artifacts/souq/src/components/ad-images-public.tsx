@@ -9,11 +9,7 @@ import { cn } from "@/lib/utils";
 import { t } from "@/i18n";
 import { useLocale } from "@/hooks/use-locale";
 import { AdImageCrossfade } from "@/components/ad-image-crossfade";
-import {
-  getAdImageHeroUrl,
-  getAdImageThumbUrl,
-  getAdImageViewerUrl,
-} from "@/lib/ad-image-url";
+import { getAdImageOriginalUrl } from "@/lib/ad-image-url";
 import {
   adImageListEqual,
   preloadAdImageAll,
@@ -37,15 +33,15 @@ function AdImagesPublicInner({ images, title }: AdImagesPublicProps) {
 
   const count = images.length;
   const heroUrls = useMemo(
-    () => images.map((src) => getAdImageHeroUrl(src)),
+    () => images.map((src) => getAdImageOriginalUrl(src)),
     [images],
   );
   const thumbUrls = useMemo(
-    () => images.map((src) => getAdImageThumbUrl(src)),
+    () => images.map((src) => getAdImageOriginalUrl(src)),
     [images],
   );
   const viewerUrls = useMemo(
-    () => images.map((src) => getAdImageViewerUrl(src)),
+    () => images.map((src) => getAdImageOriginalUrl(src)),
     [images],
   );
 
